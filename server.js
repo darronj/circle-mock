@@ -50,11 +50,7 @@ const routesPath = path.join(__dirname, 'routes.json');
 const routes = JSON.parse(fs.readFileSync(routesPath, 'utf8'));
 const rewriter = jsonServer.rewriter(routes);
 
-// Apply JSON Server middleware
-app.use(middlewares);
-app.use(rewriter);
-
-// Custom middleware to handle query parameters
+// Custom middleware to handle query parameters and manual route rewriting
 app.use((req, res, next) => {
   // Map Circle API query params to JSON Server params
   if (req.query.page) {
@@ -69,8 +65,28 @@ app.use((req, res, next) => {
     req.query._sort = req.query.sort;
     delete req.query.sort;
   }
+
+  // Manual URL rewriting for API routes (json-server rewriter doesn't handle query params well)
+  if (req.path.startsWith('/api/headless/v1/')) {
+    const originalPath = req.path;
+
+    // Map routes manually
+    if (req.path === '/api/headless/v1/home') {
+      req.url = req.url.replace('/api/headless/v1/home', '/posts?_sort=created_at&_order=desc');
+    } else if (req.path.match(/^\/api\/headless\/v1\/posts\/\d+\/comments$/)) {
+      const postId = req.path.match(/\/posts\/(\d+)\//)[1];
+      req.url = req.url.replace(req.path, `/comments?post_id=${postId}`);
+    } else {
+      // Generic mapping for other routes
+      req.url = req.url.replace('/api/headless/v1/', '/');
+    }
+  }
+
   next();
 });
+
+// Apply JSON Server middleware
+app.use(middlewares);
 
 // Mount JSON Server router
 app.use(router);
