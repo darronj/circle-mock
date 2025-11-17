@@ -1,0 +1,16 @@
+{
+  "/api/headless/v1/home": "/posts?_sort=created_at&_order=desc",
+  "/api/headless/v1/posts": "/posts",
+  "/api/headless/v1/posts/:id": "/posts/:id",
+  "/api/headless/v1/posts/:id/comments": "/comments?post_id=:id",
+  "/api/headless/v1/comments": "/comments",
+  "/api/headless/v1/comments/:id": "/comments/:id",
+  "/api/headless/v1/events": "/events",
+  "/api/headless/v1/events/:id": "/events/:id",
+  "/api/headless/v1/notifications": "/notifications",
+  "/api/headless/v1/notifications/:id": "/notifications/:id",
+  "/api/headless/v1/members": "/members",
+  "/api/headless/v1/members/:id": "/members/:id",
+  "/api/headless/v1/spaces": "/spaces",
+  "/api/headless/v1/spaces/:id": "/spaces/:id"
+}
